@@ -24,7 +24,7 @@ node server.js
 **Без клонирования репозитория.** С сайта курса можно скачать архив
 `claude-server.zip` (кнопка в панели ИИ-ассистента или `https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip`),
 распаковать и запустить `node server.js` (или `npm start`, `start.cmd`, `./start.sh` — всё
-равнозначно). Адрес сайта курса `https://jakharbek.github.io` разрешён по умолчанию вместе с
+равнозначно). Адреса сайтов курса `https://jakharbek.github.io` и `https://math.javharbek.uz` разрешены по умолчанию вместе с
 localhost и `file://`; другие адреса — через `CLAUDE_SERVER_ALLOWED_ORIGINS`.
 
 По умолчанию слушает `http://127.0.0.1:8137` (только localhost).
@@ -39,7 +39,7 @@ localhost и `file://`; другие адреса — через `CLAUDE_SERVER_
 | `CLAUDE_SERVER_TIMEOUT_MS`| `9000000`    | Таймаут одного запроса к `claude` (мс, 150 мин)         |
 | `CLAUDE_BIN`               | `claude`     | Путь/имя бинарника CLI                                  |
 | `CLAUDE_SERVER_ALLOW_TOOLS`| не задан    | `1` — разрешить запросам поля `allow_tools`, `permission_mode`, `cwd`, `session_id` (см. «Безопасность») |
-| `CLAUDE_SERVER_ALLOWED_ORIGINS` | не задан | Дополнительные origin браузерных страниц через запятую (localhost, `file://` и сайт курса `https://jakharbek.github.io` разрешены всегда) |
+| `CLAUDE_SERVER_ALLOWED_ORIGINS` | не задан | Дополнительные origin браузерных страниц через запятую (localhost, `file://` и сайты курса `https://jakharbek.github.io`, `https://math.javharbek.uz` разрешены всегда) |
 
 ## Эндпоинты
 
