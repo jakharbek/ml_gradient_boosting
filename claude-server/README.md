@@ -29,6 +29,27 @@ localhost и `file://`; другие адреса — через `CLAUDE_SERVER_
 
 По умолчанию слушает `http://127.0.0.1:8137` (только localhost).
 
+### На Android-телефоне (Termux)
+
+Сервер можно запустить прямо на телефоне — тогда ИИ-наставник работает в Chrome на этом же телефоне,
+так же как на компьютере (`http://127.0.0.1:8137`). Claude Code официально собирается только для Linux,
+поэтому `start-android.sh` ставит в Termux Ubuntu (`proot-distro`) и запускает сервер внутри неё.
+
+1. Установите [Termux](https://f-droid.org/packages/com.termux/) из F-Droid или с GitHub (версия из Google Play устарела).
+2. В Termux выполните одну команду — она скачает сервер с сайта курса и запустит его:
+   ```bash
+   pkg install -y curl unzip && curl -fsSLo claude-server.zip https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip \
+     && unzip -oq claude-server.zip -d claude-server && bash claude-server/start-android.sh
+   ```
+3. Первый запуск (5–10 минут) ставит Ubuntu, Node.js и Claude Code (`claude.ai/install.sh`) и один раз открывает
+   Claude Code для входа: откройте ссылку, подтвердите вход, вставьте код, затем `/exit` — и сервер стартует.
+4. Дальше достаточно `bash claude-server/start-android.sh`. Ещё: `… start-android.sh login` — войти заново,
+   `… start-android.sh update` — обновить Claude Code. Переменные `CLAUDE_SERVER_*` передаются внутрь Ubuntu.
+
+Нужны 64-битный телефон (aarch64), около 1,5 ГБ места и подписка Claude Pro или Max. Не закрывайте Termux, пока
+пользуетесь наставником: скрипт берёт `termux-wake-lock`, но некоторые прошивки всё равно усыпляют фоновые приложения —
+снимите для Termux ограничения батареи.
+
 ### Переменные окружения
 
 | Переменная               | По умолчанию | Описание                                              |
