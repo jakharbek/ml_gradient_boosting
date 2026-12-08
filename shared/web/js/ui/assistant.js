@@ -966,6 +966,8 @@
     // Страница открыта не с localhost/диска (например, GitHub Pages): серверу нужно
     // разрешить этот адрес — это делают start.cmd / start.sh из архива.
     const remotePage = /^https?:$/.test(root.location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(root.location.hostname);
+    // Приложение для Android собирает и публикует курс «Математика по косточкам» (тот же claude-server).
+    const ANDROID_APK = 'https://jakharbek.github.io/math_lessons/claude-server.apk';
     const zipHref = ((root.GBC_BOOT && root.GBC_BOOT.root) || './') + 'claude-server.zip';
     const download = H('a', { class: 'btn small', href: zipHref, download: 'claude-server.zip' }, icon('download'), 'Скачать claude-server (zip)');
     el.offline = H(
@@ -985,6 +987,14 @@
         ' / ',
         H('code', null, './start.sh'),
         '). Сайт курса разрешён серверу по умолчанию.'
+      ),
+      H(
+        'p',
+        { class: 'muted' },
+        H('strong', null, 'На Android-телефоне'),
+        ' — приложение ',
+        H('a', { href: ANDROID_APK, download: 'claude-server.apk' }, 'Claude Server (APK)'),
+        ': «Установить» → «Войти» → «Запустить», без терминала и ключа API. Нужны 64-битный телефон и подписка Claude Pro или Max.'
       ),
       (el.forbidden = H(
         'p',
