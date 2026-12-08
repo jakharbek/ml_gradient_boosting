@@ -29,38 +29,23 @@ localhost и `file://`; другие адреса — через `CLAUDE_SERVER_
 
 По умолчанию слушает `http://127.0.0.1:8137` (только localhost).
 
-### На Android-телефоне (Termux)
+### На Android-телефоне
 
-Сервер можно запустить прямо на телефоне — тогда ИИ-наставник работает в Chrome на этом же телефоне,
-так же как на компьютере (`http://127.0.0.1:8137`). Claude Code официально собирается только для Linux,
-поэтому `start-android.sh` ставит в Termux Ubuntu (`proot-distro`) и запускает сервер внутри неё.
+**Приложение (проще всего).** `claude-server.apk` с сайта курса «Математика по косточкам» (`https://jakharbek.github.io/math_lessons/claude-server.apk`,
+на вкладке «Android» в панели ИИ-наставника курса «Математика по косточкам»): «Установить» → «Войти» → «Запустить», без терминала.
+Как устроено — [android/README.md в math_lessons](https://github.com/jakharbek/math_lessons/blob/main/android/README.md).
 
-1. Установите [Termux](https://f-droid.org/packages/com.termux/) из F-Droid или с GitHub (версия из Google Play устарела).
-2. В Termux выполните одну команду — она скачает сервер с сайта курса и запустит его:
-   ```bash
-   pkg install -y curl unzip && curl -fsSLo claude-server.zip https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip \
-     && unzip -oq claude-server.zip -d claude-server && bash claude-server/start-android.sh
-   ```
-3. Первый запуск (5–10 минут) ставит Ubuntu, Node.js и Claude Code (`claude.ai/install.sh`) и один раз открывает
-   Claude Code для входа: откройте ссылку, подтвердите вход, вставьте код, затем `/exit` — и сервер стартует.
-4. Дальше достаточно `bash claude-server/start-android.sh`. Ещё: `… start-android.sh login` — войти заново,
-   `… start-android.sh update` — обновить Claude Code. Переменные `CLAUDE_SERVER_*` передаются внутрь Ubuntu.
+**Termux (без приложения).** `start-android.sh` ставит в Termux Ubuntu (`proot-distro`; если Docker Hub не отдаёт
+образ — официальный Ubuntu Base с проверкой SHA-256), внутри — Node.js и Claude Code, и запускает сервер:
 
-Нужны 64-битный телефон (aarch64), около 1,5 ГБ места и подписка Claude Pro или Max. Не закрывайте Termux, пока
-пользуетесь наставником: скрипт берёт `termux-wake-lock`, но некоторые прошивки всё равно усыпляют фоновые приложения —
-снимите для Termux ограничения батареи.
+```bash
+pkg install -y curl unzip && curl -fsSLo claude-server.zip https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip \
+  && unzip -oq claude-server.zip -d claude-server && bash claude-server/start-android.sh
+```
 
-### Переменные окружения
-
-| Переменная               | По умолчанию | Описание                                              |
-|---------------------------|--------------|--------------------------------------------------------|
-| `CLAUDE_SERVER_PORT`      | `8137`       | Порт                                                    |
-| `CLAUDE_SERVER_HOST`      | `127.0.0.1`  | Адрес для bind                                          |
-| `CLAUDE_SERVER_TOKEN`     | не задан     | Если задан — требуется `Authorization: Bearer <token>` |
-| `CLAUDE_SERVER_TIMEOUT_MS`| `9000000`    | Таймаут одного запроса к `claude` (мс, 150 мин)         |
-| `CLAUDE_BIN`               | `claude`     | Путь/имя бинарника CLI                                  |
-| `CLAUDE_SERVER_ALLOW_TOOLS`| не задан    | `1` — разрешить запросам поля `allow_tools`, `permission_mode`, `cwd`, `session_id` (см. «Безопасность») |
-| `CLAUDE_SERVER_ALLOWED_ORIGINS` | не задан | Дополнительные origin браузерных страниц через запятую (localhost, `file://` и сайты курса `https://jakharbek.github.io`, `https://math.javharbek.uz` разрешены всегда) |
+Команды: `start` (по умолчанию), `login`, `update`, `doctor` (диагностика), `autostart on|off` (Termux:Boot),
+`uninstall`, `help`. Переменные `CLAUDE_SERVER_*`, `CLAUDE_CODE_OAUTH_TOKEN` и прокси передаются внутрь Ubuntu.
+Нужны 64-битный телефон, около 1,5 ГБ места и подписка Claude Pro или Max.
 
 ## Эндпоинты
 
