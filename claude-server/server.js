@@ -61,9 +61,9 @@ const EXTRA_ORIGINS = new Set(
     .map((s) => s.trim())
     .filter(Boolean)
 );
-// The course's own published site: readers on GitHub Pages run this server
+// The published sites (both courses, math.javharbek.uz, devops.javharbek.uz): readers run this server
 // locally, so its origin is allowed out of the box (no env needed).
-const SITE_ORIGINS = ["https://jakharbek.github.io", "https://math.javharbek.uz"];
+const SITE_ORIGINS = ["https://jakharbek.github.io", "https://math.javharbek.uz", "https://devops.javharbek.uz"];
 for (const o of SITE_ORIGINS) EXTRA_ORIGINS.add(o);
 const LOOPBACK_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
