@@ -24,7 +24,7 @@ node server.js
 **Без клонирования репозитория.** С сайта курса можно скачать архив
 `claude-server.zip` (кнопка в панели ИИ-ассистента или `https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip`),
 распаковать и запустить `node server.js` (или `npm start`, `start.cmd`, `./start.sh` — всё
-равнозначно). Адреса сайтов курса `https://jakharbek.github.io` и `https://math.javharbek.uz` разрешены по умолчанию вместе с
+равнозначно). Адреса сайтов `https://jakharbek.github.io`, `https://math.javharbek.uz` и `https://devops.javharbek.uz` разрешены по умолчанию вместе с
 localhost и `file://`; другие адреса — через `CLAUDE_SERVER_ALLOWED_ORIGINS`.
 
 По умолчанию слушает `http://127.0.0.1:8137` (только localhost).
